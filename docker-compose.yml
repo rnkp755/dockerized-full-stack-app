@@ -1,0 +1,23 @@
+name: full-stack-app
+services:
+    client:
+        build:
+            context: ./client
+            dockerfile: Dockerfile
+        image: full-stack-client:latest
+        container_name: full-stack-client
+        ports:
+            - "5173:3000"
+        depends_on:
+            - server
+
+    server:
+        build:
+            context: ./server
+            dockerfile: Dockerfile
+        image: full-stack-server:latest
+        container_name: full-stack-server
+        ports:
+            - "8000:8000"
+        env_file:
+            - ./server/.env
